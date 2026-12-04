@@ -17,7 +17,7 @@ function FooterSocials() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="studio-footer-social inline-flex min-h-11 items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold"
+          className="studio-footer-social inline-flex h-12 w-12 shrink-0 items-center overflow-hidden rounded-xl border text-sm font-semibold"
           style={{
             backgroundColor: themeColors.cardBg,
             color: themeColors.text,
@@ -26,8 +26,8 @@ function FooterSocials() {
           }}
           aria-label={`Visit my ${label} profile (opens new tab)`}
         >
-          <Icon size={18} aria-hidden="true" />
-          {label}
+          <Icon size={20} className="studio-footer-social-icon shrink-0" aria-hidden="true" />
+          <span className="studio-footer-social-label" aria-hidden="true">{label}</span>
         </a>
       ))}
     </div>
