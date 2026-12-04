@@ -11,16 +11,18 @@ import {
 } from "./components/index";
 
 function App() {
-  // testing new email
   return (
     <>
+      <a href="#main-content" className="skip-to-content">Skip to main content</a>
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <WorkSection />
-      <FAQSection />
-      <ContactSection />
+      <main id="main-content">
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <WorkSection />
+        <FAQSection />
+        <ContactSection />
+      </main>
       <Footer />
       <FloatSocialIcons />
     </>
