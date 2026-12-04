@@ -1,12 +1,12 @@
 import { useSelector } from "react-redux";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiCode, FiSmartphone, FiRadio, FiServer } from "react-icons/fi";
+import { SiHtml5, SiCss3, SiJavascript, SiReact, SiAndroid, SiKotlin, SiJetpackcompose, SiGradle, SiAndroidstudio, SiNodedotjs, SiExpress, SiSocketdotio, SiFfmpeg, SiCpanel, SiMysql, SiPhpmyadmin } from "react-icons/si";
 
 /*
- * Keep the proof alongside the skills. Each capability points to work
- * where visitors can see the technology used, not a self-rated percentage.
- * Letter marks are deliberately used for brand names without reliable icon
- * assets (notably Softr and FFmpeg), rather than showing an unrelated logo.
+ * Brand glyphs are supplied by react-icons (bundled locally for reliability).
+ * Softr, WHM and CloudLinux retain honest lettermarks rather than mislabelled icons.
+ * Every capability still links to a real project.
  */
 const skillGroups = [
   {
@@ -21,10 +21,10 @@ const skillGroups = [
     textAccent: "#1D4ED8",
     technologies: [
       { name: "Softr", mark: "So" },
-      { name: "HTML5", mark: "H5" },
-      { name: "CSS3", mark: "C3" },
-      { name: "JavaScript", mark: "JS" },
-      { name: "React", mark: "Re" },
+      { name: "HTML5", mark: "H5", logo: SiHtml5, color: "#E34F26" },
+      { name: "CSS3", mark: "C3", logo: SiCss3, color: "#1572B6" },
+      { name: "JavaScript", mark: "JS", logo: SiJavascript, color: "#F7DF1E", lightColor: "#A16207" },
+      { name: "React", mark: "Re", logo: SiReact, color: "#61DAFB", lightColor: "#087EA4" },
     ],
     note: "Website development & maintenance",
     href: "/children-choice-books.html",
@@ -41,11 +41,11 @@ const skillGroups = [
     accent: "#8B5CF6",
     textAccent: "#6D28D9",
     technologies: [
-      { name: "Android", mark: "An" },
-      { name: "Kotlin", mark: "Kt" },
-      { name: "Jetpack Compose", mark: "JC" },
-      { name: "Gradle", mark: "Gr" },
-      { name: "Android Studio", mark: "AS" },
+      { name: "Android", mark: "An", logo: SiAndroid, color: "#3DDC84", lightColor: "#168344" },
+      { name: "Kotlin", mark: "Kt", logo: SiKotlin, color: "#7F52FF" },
+      { name: "Jetpack Compose", mark: "JC", logo: SiJetpackcompose, color: "#4285F4" },
+      { name: "Gradle", mark: "Gr", logo: SiGradle, color: "#02303A", darkColor: "#B1DBCF" },
+      { name: "Android Studio", mark: "AS", logo: SiAndroidstudio, color: "#3DDC84", lightColor: "#168344" },
     ],
     note: "Open-source music experience",
     href: "/mixify.html",
@@ -62,11 +62,11 @@ const skillGroups = [
     accent: "#14A58B",
     textAccent: "#047857",
     technologies: [
-      { name: "Node.js", mark: "N" },
-      { name: "Express.js", mark: "Ex" },
-      { name: "Socket.IO", mark: "IO" },
-      { name: "JavaScript", mark: "JS" },
-      { name: "FFmpeg", mark: "FF" },
+      { name: "Node.js", mark: "N", logo: SiNodedotjs, color: "#5FA04E", lightColor: "#3F7D30" },
+      { name: "Express.js", mark: "Ex", logo: SiExpress, color: "#111827", darkColor: "#FFFFFF" },
+      { name: "Socket.IO", mark: "IO", logo: SiSocketdotio, color: "#111827", darkColor: "#FFFFFF" },
+      { name: "JavaScript", mark: "JS", logo: SiJavascript, color: "#F7DF1E", lightColor: "#A16207" },
+      { name: "FFmpeg", mark: "FF", logo: SiFfmpeg, color: "#007808", darkColor: "#4ADE80" },
     ],
     note: "Real-time watch-party platform",
     href: "/watchify.html",
@@ -83,11 +83,11 @@ const skillGroups = [
     accent: "#EA580C",
     textAccent: "#C2410C",
     technologies: [
-      { name: "cPanel", mark: "cP" },
+      { name: "cPanel", mark: "cP", logo: SiCpanel, color: "#FF6C2C" },
       { name: "WHM", mark: "WH" },
       { name: "CloudLinux", mark: "CL" },
-      { name: "MySQL", mark: "My" },
-      { name: "phpMyAdmin", mark: "pM" },
+      { name: "MySQL", mark: "My", logo: SiMysql, color: "#4479A1" },
+      { name: "phpMyAdmin", mark: "pM", logo: SiPhpmyadmin, color: "#6C78AF" },
     ],
     note: "Publishing website infrastructure",
     href: "/children-choice-books.html",
@@ -103,7 +103,7 @@ function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative isolate overflow-hidden px-5 py-20 sm:px-8 md:py-24 lg:px-12"
+      className="relative isolate overflow-hidden px-5 pt-12 pb-12 sm:px-8 sm:pt-14 sm:pb-14 md:pt-16 md:pb-16 lg:px-12"
       style={{ backgroundColor: themeColors.bg }}
     >
       <div
@@ -233,29 +233,36 @@ function SkillsSection() {
                     Toolset
                   </h4>
                   <ul className="flex flex-wrap gap-2.5" aria-label={`${skill.title} technologies`}>
-                    {skill.technologies.map((technology) => (
-                      <li
-                        key={technology.name}
-                        className="flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-medium sm:text-[13px]"
-                        style={{
-                          borderColor: themeColors.border,
-                          backgroundColor: themeColors.cardSecondary || themeColors.bg,
-                          color: themeColors.text,
-                        }}
-                      >
-                        <span
-                          className="flex h-6 min-w-6 items-center justify-center rounded-md px-1 font-mono text-[10px] font-bold"
+                    {skill.technologies.map((technology) => {
+                      const TechLogo = technology.logo;
+                      const logoColor = theme === "dark"
+                        ? technology.darkColor || technology.color || readableAccent
+                        : technology.lightColor || technology.color || readableAccent;
+
+                      return (
+                        <li
+                          key={technology.name}
+                          className="flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-medium sm:text-[13px]"
                           style={{
-                            color: readableAccent,
-                            backgroundColor: `${skill.accent}17`,
+                            borderColor: themeColors.border,
+                            backgroundColor: themeColors.cardSecondary || themeColors.bg,
+                            color: themeColors.text,
                           }}
-                          aria-hidden="true"
                         >
-                          {technology.mark}
-                        </span>
-                        {technology.name}
-                      </li>
-                    ))}
+                          <span
+                            className="flex h-7 min-w-7 items-center justify-center rounded-md px-1 font-mono text-[10px] font-bold"
+                            style={{
+                              color: logoColor,
+                              backgroundColor: `${technology.color || skill.accent}16`,
+                            }}
+                            aria-hidden="true"
+                          >
+                            {TechLogo ? <TechLogo size={18} /> : technology.mark}
+                          </span>
+                          {technology.name}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 

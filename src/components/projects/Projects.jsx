@@ -58,7 +58,7 @@ function ProjectTimeline() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative py-20 md:py-28 overflow-hidden"
+    <section id="projects" aria-labelledby="projects-title" className="relative pt-10 pb-20 md:pt-12 md:pb-24 overflow-hidden"
       style={{ backgroundColor: themeColors.bg }}>
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {projects.map((project, index) => {
