@@ -10,7 +10,7 @@ const projects = [
     description:
       "An Android music app I maintain and extend with Kotlin and Jetpack Compose. Mixify brings together synced lyrics, offline listening, playlist management and Listen Together rooms. My enhancements include a custom lock-screen player with lyrics, song and lyrics share cards, room-sharing links and UI refinements.",
     tags: ["Android", "Kotlin", "Jetpack Compose", "Synced Lyrics", "Listen Together"],
-    image: "/mixify-project.svg",
+    image: "/mixify-cover.jpg",
     liveDemo: "/mixify.html",
     liveDemoLabel: "Visit Mixify",
     liveDemoDescription: "Read about the app, features and development",
