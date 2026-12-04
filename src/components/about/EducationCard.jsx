@@ -1,93 +1,89 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import { useSelector } from "react-redux";
+import { FiChevronDown, FiMapPin } from "react-icons/fi";
 
-function EducationCard({ item }) {
+function EducationCard({ item, isEducation = false }) {
   const { themeColors } = useSelector((state) => state.themeReducer);
-  return (
-    <div className="flex relative pl-14">
-      <div
-        className="absolute left-0 w-10 h-10 rounded-full flex items-center justify-center text-xl z-10"
-        style={{
-          backgroundColor: themeColors.bg,
-          border: `3px solid ${themeColors.primaryColor}`,
-          boxShadow: `0 0 0 4px ${themeColors.bg}`,
-          color: themeColors.primaryColor,
-        }}
-      >
-        {item.icon}
-      </div>
+  const [firstDetail, ...otherDetails] = item.description || [];
 
-      <div className="w-full">
-        <div
-          className="p-5 rounded-lg"
+  return (
+    <article
+      className="min-w-0 rounded-2xl border p-4 transition-shadow duration-200 sm:p-5"
+      style={{
+        backgroundColor: themeColors.cardBg,
+        borderColor: themeColors.border,
+        boxShadow: "0 10px 26px rgba(0,0,0,0.035)",
+      }}
+    >
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <h4
+          className="min-w-0 flex-1 text-base font-bold leading-snug sm:text-[17px]"
+          style={{ color: themeColors.text }}
+        >
+          {item.title}
+        </h4>
+        <span
+          className="shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-semibold sm:text-[11px]"
           style={{
-            backgroundColor: themeColors.bg,
-            border: `1px solid ${themeColors.border}`,
+            color: themeColors.primaryColor,
+            backgroundColor: `${themeColors.primaryColor}0E`,
+            borderColor: `${themeColors.primaryColor}28`,
           }}
         >
-          <h4
-            className="text-xl font-semibold mb-2"
-            style={{ color: themeColors.text }}
+          {item.duration}
+        </span>
+      </div>
+
+      <p
+        className="mt-2 flex items-start gap-2 text-xs font-medium leading-5 sm:text-[13px]"
+        style={{ color: themeColors.summeryText }}
+      >
+        <FiMapPin className="mt-0.5 shrink-0" size={14} style={{ color: themeColors.primaryColor }} aria-hidden="true" />
+        <span>{item.location}</span>
+      </p>
+
+      {item.details && (
+        <p
+          className="mt-1.5 text-xs leading-5"
+          style={{ color: themeColors.summeryText }}
+        >
+          {item.details}
+        </p>
+      )}
+
+      {firstDetail && (
+        <p
+          className="mt-3 text-[13px] leading-[1.65]"
+          style={{ color: themeColors.summeryText }}
+        >
+          {firstDetail}
+        </p>
+      )}
+
+      {otherDetails.length > 0 && (
+        <details className="group mt-3 border-t pt-3" style={{ borderColor: themeColors.border }}>
+          <summary
+            className="flex cursor-pointer list-none items-center gap-2 text-xs font-semibold focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"
+            style={{ color: themeColors.primaryColor }}
           >
-            {item.title}
-          </h4>
-          <p
-            className="text-sm mb-2 flex items-center"
+            <span>View role details</span>
+            <FiChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <ul
+            className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-relaxed"
             style={{ color: themeColors.summeryText }}
           >
-            <svg
-              className="w-5 h-5 mr-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              style={{ color: themeColors.primaryColor }}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-              ></path>
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-              ></path>
-            </svg>
-            {item.location}
-          </p>
+            {otherDetails.map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
+        </details>
+      )}
 
-          {item.details && (
-            <p className="text-xs mb-3 leading-relaxed" style={{ color: themeColors.summeryText }}>
-              {item.details}
-            </p>
-          )}
-
-          <span
-            className="inline-block px-3 py-1 text-xs font-semibold rounded-full"
-            style={{
-              backgroundColor: `${themeColors.primaryColor}15`,
-              color: themeColors.primaryColor,
-              border: `1px solid ${themeColors.primaryColor}30`,
-            }}
-          >
-            {item.duration}
-          </span>
-
-          {item.description && (
-            <ol
-              className="text-sm mt-2 "
-              style={{ color: themeColors.summeryText }}
-            >
-              {item.description.map((point, i) => (
-                <li key={i}>{point}</li>
-              ))}              
-            </ol>
-          )}
-        </div>
-      </div>
-    </div>
+      {isEducation && !item.details && !firstDetail && (
+        <p className="mt-2 text-xs" style={{ color: themeColors.summeryText }}>
+          Academic background
+        </p>
+      )}
+    </article>
   );
 }
 
