@@ -96,7 +96,7 @@ Visit the project page for an overview of my work, or explore the live website.
 ```text
 INTERFACE       React 19 · JavaScript · HTML
 STYLE           Tailwind CSS 4
-MOTION          Framer Motion · Typewriter Effect
+MOTION          Framer Motion · accessible CSS motion
 STATE           Redux Toolkit · React Redux
 ICONS           React Icons
 CONTACT         EmailJS

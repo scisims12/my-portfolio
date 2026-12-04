@@ -108,3 +108,34 @@
     text-align: center;
   }
 }
+
+
+/* Portfolio studio details: visible focus, quiet grids and a keyboard skip link. */
+html { scroll-padding-top: 5.5rem; }
+body { -webkit-font-smoothing: antialiased; }
+::selection { background: #f28c2660; }
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(127, 127, 127, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+}
+.hero-console { backdrop-filter: blur(16px); }
+.hero-console li + li { border-top: 1px solid rgba(127, 127, 127, 0.15); }
+.hero-signal-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(127,127,127,0.09); }
+.portfolio-action:focus-visible, a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #f28c26;
+  outline-offset: 4px;
+}
+.skip-to-content {
+  position: fixed; top: 8px; left: 8px; z-index: 9999;
+  transform: translateY(-150%);
+  background: #f28c26; color: #121212;
+  border-radius: 10px; padding: 12px 16px; font-weight: 700;
+}
+.skip-to-content:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

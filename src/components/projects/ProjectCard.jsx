@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useSelector } from "react-redux";
 import { motion, useAnimation, AnimatePresence } from "framer-motion";
@@ -7,6 +7,44 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
   const { themeColors } = useSelector((state) => state.themeReducer);
   const controls = useAnimation();
   const [showPopup, setShowPopup] = useState(false);
+  const triggerRef = useRef(null);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!showPopup) return undefined;
+
+    const oldOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onDialogKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setShowPopup(false);
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll('a[href], button:not([disabled])');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onDialogKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onDialogKeyDown);
+      document.body.style.overflow = oldOverflow;
+      triggerRef.current?.focus();
+    };
+  }, [showPopup]);
 
   const isEven = index % 2 === 0;
 
@@ -68,7 +106,12 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
   return (
     <>
       <motion.div
-        className={`flex flex-col sm:flex-row gap-8 items-center relative cursor-pointer`}
+        ref={triggerRef}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label={"Explore " + project.title + " case study"}
+        className="flex flex-col sm:flex-row gap-8 items-center relative cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         custom={index}
         initial="hidden"
         whileInView="visible"
@@ -77,6 +120,12 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
         onMouseEnter={() => handleHover(index)}
         onMouseLeave={() => setHoveredProject(null)}
         onClick={handleCardClick}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setShowPopup(true);
+          }
+        }}
       >
         {/* Horizontal timeline connector */}
         <div
@@ -124,7 +173,7 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
             <motion.img
               className="w-full rounded-lg shadow-xl border border-opacity-10"
               src={project.image}
-              alt={project.title}
+              alt={project.title + " — " + project.subtitle}
               loading="lazy"
               style={{
                 borderColor: themeColors.border,
@@ -229,6 +278,10 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
               </motion.li>
             ))}
           </motion.ul>
+          <p className="inline-flex items-center mt-6 gap-2 text-sm font-bold underline underline-offset-4"
+            style={{ color: themeColors.primaryColor }}>
+            Explore case study <span aria-hidden="true">↗</span>
+          </p>
         </motion.div>
       </motion.div>
 
@@ -250,6 +303,10 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
             />
 
             <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={project.title + " project links"}
               className="relative z-10 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full mx-auto p-6 border"
               style={{
                 borderColor: themeColors.border,
@@ -404,6 +461,8 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
               </div>
 
               <motion.button
+                ref={closeRef}
+                type="button"
                 className="w-full mt-6 py-3 rounded-xl border font-medium transition-all duration-200"
                 style={{
                   borderColor: themeColors.border,

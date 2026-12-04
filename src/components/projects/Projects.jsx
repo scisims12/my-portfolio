@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
 
 const projects = [
@@ -46,99 +46,85 @@ const projects = [
 
 ];
 
-const ProjectTimeline = () => {
-  const { themeColors } = useSelector((state) => state.themeReducer);
+const ambientOrbs = [
+  { left: "8%", top: "8%", size: 270, x: 45, y: -25, duration: 28 },
+  { left: "75%", top: "38%", size: 220, x: -35, y: 45, duration: 34 },
+  { left: "14%", top: "76%", size: 310, x: 25, y: -40, duration: 30 },
+];
 
+function ProjectTimeline() {
+  const { themeColors } = useSelector((state) => state.themeReducer);
   const [hoveredProject, setHoveredProject] = useState(null);
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section
-      id="projects"
-      className="relative py-20 overflow-hidden"
-      style={{ backgroundColor: themeColors.bg }}
-    >
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {projects.map((project, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full opacity-10"
-            style={{
-              backgroundColor: project.projectColor,
-              width: `${Math.random() * 300 + 100}px`,
-              height: `${Math.random() * 300 + 100}px`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              filter: "blur(60px)",
-            }}
-            animate={{
-              x: [0, Math.random() * 100 - 50],
-              y: [0, Math.random() * 100 - 50],
-            }}
-            transition={{
-              duration: Math.random() * 30 + 20,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-            }}
-          />
-        ))}
+    <section id="projects" aria-labelledby="projects-title" className="relative py-20 md:py-28 overflow-hidden"
+      style={{ backgroundColor: themeColors.bg }}>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        {projects.map((project, index) => {
+          const orb = ambientOrbs[index];
+          return (
+            <motion.div
+              key={project.title}
+              className="absolute rounded-full opacity-10"
+              style={{
+                backgroundColor: project.projectColor,
+                width: orb.size,
+                height: orb.size,
+                left: orb.left,
+                top: orb.top,
+                filter: "blur(60px)",
+              }}
+              animate={prefersReducedMotion ? undefined : { x: [0, orb.x], y: [0, orb.y] }}
+              transition={prefersReducedMotion ? undefined : {
+                duration: orb.duration,
+                repeat: Infinity,
+                repeatType: "reverse",
+                ease: "easeInOut",
+              }}
+            />
+          );
+        })}
       </div>
 
-      <div className="max-w-screen-xl mx-auto px-4 relative z-10">
-        {/* Section header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          <motion.h2
-            className="text-4xl md:text-5xl font-bold inline-block px-6 py-2 relative z-10"
-            style={{
-              color: themeColors.primaryColor,
-              backgroundColor: themeColors.bg,
-            }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <span className="relative z-10">Latest Work</span>
-            <motion.span
-              className="absolute bottom-0 left-0 right-0 h-1 mx-auto"
-              style={{ backgroundColor: themeColors.primaryColor }}
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
+      <div className="max-w-screen-xl mx-auto px-5 sm:px-8 relative z-10">
+        <div className="max-w-3xl mx-auto mb-16 md:mb-20 text-center">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold mb-5"
+            style={{ color: themeColors.primaryColor }}>Selected work / 01—03</p>
+          <h2 id="projects-title" className="text-4xl md:text-5xl font-bold tracking-tight"
+            style={{ color: themeColors.text }}>
+            A look <span style={{ color: themeColors.primaryColor }}>under the hood.</span>
+          </h2>
+          <p className="mt-5 text-base md:text-lg leading-relaxed" style={{ color: themeColors.summeryText }}>
+            Different products, one approach: thoughtful interfaces backed by the systems that make them work.
+            Open a case study to see the project, technologies and links.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {["Android & music", "Real-time web", "Publishing infrastructure"].map((label) => (
+              <span key={label} className="px-3 py-1.5 rounded-full text-xs font-semibold"
+                style={{ color: themeColors.summeryText, backgroundColor: themeColors.cardBg, border: "1px solid " + themeColors.border }}>
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute hidden sm:block w-px left-1/2 -translate-x-1/2 top-64 bottom-0"
+          style={{ backgroundColor: themeColors.border }} aria-hidden="true" />
+        <div className="space-y-20 sm:space-y-28">
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              isHovered={hoveredProject === index}
+              setHoveredProject={setHoveredProject}
             />
-          </motion.h2>
-        </motion.div>
-
-        {/* Vertical timeline line */}
-        <div
-          className="w-0.5 hidden sm:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2"
-          style={{ backgroundColor: themeColors.primaryColor }}
-        ></div>
-
-        {/* Projects */}
-        <div className="space-y-24 sm:space-y-32">
-          {projects.map((project, index) => {
-            const isHovered = hoveredProject === index;
-
-            return (
-              <ProjectCard
-                key={index}
-                project={project}
-                index={index}
-                isHovered={isHovered}
-                setHoveredProject={setHoveredProject}
-              />
-            );
-          })}
+          ))}
         </div>
       </div>
-
     </section>
   );
-};
+}
 
 export default ProjectTimeline;
