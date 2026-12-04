@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="https://portfolio.mixify.co.in/" title="Visit my portfolio">
+  <img src="assets/hero.gif" alt="Priyanshu Sharma developer portfolio — Databases, Interfaces and Android" width="860" />
+</a>
+
 # Priyanshu Sharma
 
 **SQL Database Administrator · Web & Android Developer**
