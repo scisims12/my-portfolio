@@ -103,7 +103,7 @@ function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative isolate overflow-hidden px-5 pt-12 pb-12 sm:px-8 sm:pt-14 sm:pb-14 md:pt-16 md:pb-16 lg:px-12"
+      className="relative isolate overflow-hidden px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-14 md:pt-9 md:pb-16 lg:px-12"
       style={{ backgroundColor: themeColors.bg }}
     >
       <div
