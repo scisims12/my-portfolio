@@ -71,6 +71,8 @@ function Form({ itemVariants }) {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        role={status === "error" ? "alert" : "status"}
+        aria-live={status === "error" ? "assertive" : "polite"}
         className={`p-4 mb-6 rounded-lg border ${bgColor} ${textColor} ${borderColor} flex items-center`}
       >
         <span className="text-xl mr-3 font-bold">{icon}</span>
@@ -106,7 +108,12 @@ function Form({ itemVariants }) {
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 400, damping: 10 }}
           >
+            <label htmlFor={elem.name} className="block mb-2 text-sm font-medium" style={{ color: themeColors.text }}>
+              {elem.placeholder}
+            </label>
             <input
+              id={elem.name}
+              autoComplete={elem.name === "your_name" ? "name" : elem.name === "your_email" ? "email" : "off"}
               type={elem.placeholder === "Your Email" ? "email" : "text"}
               name={elem.name}
               placeholder={elem.placeholder}
@@ -126,7 +133,11 @@ function Form({ itemVariants }) {
           whileHover={{ scale: 1.02 }}
           transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
+          <label htmlFor="contact-message" className="block mb-2 text-sm font-medium" style={{ color: themeColors.text }}>
+            Your Message
+          </label>
           <textarea
+            id="contact-message"
             rows="5"
             placeholder="Your Message"
             name="message"
