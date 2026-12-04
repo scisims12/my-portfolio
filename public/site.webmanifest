@@ -1,11 +1,11 @@
 {
-  "name": "Priyanshu Sharma | Website Developer & cPanel/WHM Specialist",
+  "name": "Priyanshu Sharma | Web Development & Systems",
   "short_name": "Priyanshu",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#121212",
-  "theme_color": "#2563EB",
-  "description": "Portfolio of Priyanshu Sharma — a Website Developer specializing in cPanel & WHM server administration and MySQL database management.",
+  "theme_color": "#F28C26",
+  "description": "Web developer and SQL database administrator creating connected websites, hosting systems and Android projects.",
   "orientation": "portrait",
   "icons": [
     {
