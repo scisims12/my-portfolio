@@ -139,3 +139,16 @@ body { -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* About project cards: small brand-specific lift and glow; keyboard-visible too. */
+.about-project-card {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.about-project-card:hover,
+.about-project-card:focus-visible {
+  border-color: var(--project-accent) !important;
+  box-shadow: 0 12px 32px var(--project-glow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-project-card { transition: none; }
+}
