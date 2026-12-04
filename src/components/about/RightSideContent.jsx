@@ -119,10 +119,12 @@ function RightSideContent() {
             <a
               key={project.name}
               href={project.href}
-              className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border p-4 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
+              className="about-project-card group flex min-w-0 items-center justify-between gap-3 rounded-2xl border p-4 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5"
               style={{
                 backgroundColor: themeColors.cardBg,
                 borderColor: themeColors.border,
+                "--project-accent": project.accent,
+                "--project-glow": `${project.accent}22`,
               }}
               aria-label={`Explore ${project.name} project`}
             >

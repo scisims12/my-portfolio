@@ -2,7 +2,7 @@ import { memo } from "react";
 import { useSelector } from "react-redux";
 import { FiChevronDown, FiMapPin } from "react-icons/fi";
 
-function EducationCard({ item, isEducation = false }) {
+function EducationCard({ item }) {
   const { themeColors } = useSelector((state) => state.themeReducer);
   const [firstDetail, ...otherDetails] = item.description || [];
 
@@ -35,7 +35,7 @@ function EducationCard({ item, isEducation = false }) {
       </div>
 
       <p
-        className="mt-2 flex items-start gap-2 text-xs font-medium leading-5 sm:text-[13px]"
+        className="mt-2 flex items-start gap-2 text-[13px] font-medium leading-6 sm:text-sm"
         style={{ color: themeColors.summeryText }}
       >
         <FiMapPin className="mt-0.5 shrink-0" size={14} style={{ color: themeColors.primaryColor }} aria-hidden="true" />
@@ -44,7 +44,7 @@ function EducationCard({ item, isEducation = false }) {
 
       {item.details && (
         <p
-          className="mt-1.5 text-xs leading-5"
+          className="mt-1.5 text-[13px] leading-6 sm:text-sm"
           style={{ color: themeColors.summeryText }}
         >
           {item.details}
@@ -53,7 +53,7 @@ function EducationCard({ item, isEducation = false }) {
 
       {firstDetail && (
         <p
-          className="mt-3 text-[13px] leading-[1.65]"
+          className="mt-3 text-sm leading-[1.7]"
           style={{ color: themeColors.summeryText }}
         >
           {firstDetail}
@@ -70,7 +70,7 @@ function EducationCard({ item, isEducation = false }) {
             <FiChevronDown size={14} className="transition-transform group-open:rotate-180" aria-hidden="true" />
           </summary>
           <ul
-            className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-relaxed"
+            className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed"
             style={{ color: themeColors.summeryText }}
           >
             {otherDetails.map((detail) => <li key={detail}>{detail}</li>)}
@@ -78,11 +78,6 @@ function EducationCard({ item, isEducation = false }) {
         </details>
       )}
 
-      {isEducation && !item.details && !firstDetail && (
-        <p className="mt-2 text-xs" style={{ color: themeColors.summeryText }}>
-          Academic background
-        </p>
-      )}
     </article>
   );
 }

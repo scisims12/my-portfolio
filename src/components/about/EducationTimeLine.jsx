@@ -63,7 +63,7 @@ function EducationTimeLine() {
       </div>
       <div className="space-y-4">
         {education.map((item) => (
-          <EducationCard key={item.title} item={item} isEducation />
+          <EducationCard key={item.title} item={item} />
         ))}
       </div>
     </div>
