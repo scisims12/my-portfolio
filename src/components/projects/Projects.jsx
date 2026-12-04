@@ -49,7 +49,7 @@ const projects = [
     description:
       "The website for Children Choice Publication, an educational publishing house. My work covers website and content updates, hosting and server administration through cPanel & WHM, and maintenance of the underlying MySQL database.",
     tags: ["Softr", "cPanel", "WHM", "CloudLinux", "MySQL", "phpMyAdmin"],
-    image: "/children-choice-home.png",
+    image: "/children-choice-portfolio-banner.jpg",
     liveDemo: "/children-choice-books.html",
     liveDemoLabel: "View Project",
     liveDemoDescription: "Explore the website and my work",

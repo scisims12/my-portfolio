@@ -138,7 +138,7 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
         >
           <div className="relative group w-full overflow-hidden rounded-2xl">
             <motion.img
-              className={`block w-full rounded-2xl shadow-xl border border-opacity-10 ${project.title === "Mixify Web Player" ? "aspect-[40/21] object-contain" : "aspect-video object-cover"}`}
+              className={`block w-full rounded-2xl shadow-xl border border-opacity-10 ${(project.title === "Mixify Web Player" || project.title === "Children Choice Books") ? "aspect-[40/21] object-contain" : "aspect-video object-cover"}`}
               src={project.image}
               alt={project.title + " — " + project.subtitle}
               loading="lazy"
