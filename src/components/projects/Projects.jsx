@@ -109,9 +109,7 @@ function ProjectTimeline() {
           </div>
         </div>
 
-        <div className="absolute hidden sm:block w-px left-1/2 -translate-x-1/2 top-64 bottom-0"
-          style={{ backgroundColor: themeColors.border }} aria-hidden="true" />
-        <div className="space-y-20 sm:space-y-28">
+        <div className="space-y-8 lg:space-y-12">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.title}
