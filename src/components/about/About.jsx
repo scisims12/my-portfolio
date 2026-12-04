@@ -11,7 +11,7 @@ function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative isolate overflow-hidden px-5 pt-16 pb-14 sm:px-8 md:pt-20 md:pb-16 lg:px-12"
+      className="relative isolate overflow-hidden px-5 pt-16 pb-6 sm:px-8 md:pt-20 md:pb-7 lg:px-12"
       style={{ backgroundColor: themeColors.bg }}
     >
       <div
