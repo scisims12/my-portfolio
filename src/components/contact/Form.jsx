@@ -1,213 +1,151 @@
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { useSelector } from "react-redux";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { useSelector } from "react-redux";
+import { FiAlertCircle, FiCheckCircle, FiSend } from "react-icons/fi";
 
-function Form({ itemVariants }) {
+const EMAIL = "priyanshusharma3674@gmail.com";
+
+function Form() {
   const { themeColors } = useSelector((state) => state.themeReducer);
-  const form = useRef();
-  const [status, setStatus] = useState(null); // null, 'success', or 'error'
+  const form = useRef(null);
+  const [status, setStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const inputValue = [
-    { name: "your_name", placeholder: "Your Name" },
-    { name: "your_email", placeholder: "Your Email" },
-    { name: "subject", placeholder: "Subject" },
+  const emailConfig = {
+    service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+    template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+    publicKey: import.meta.env.VITE_EMAILJS_PUBLICKEY,
+  };
+  const configured = Boolean(emailConfig.service && emailConfig.template && emailConfig.publicKey);
+  const fields = [
+    { name: "your_name", label: "Your Name", type: "text", autocomplete: "name", placeholder: "Your name", maxLength: 100 },
+    { name: "your_email", label: "Your Email", type: "email", autocomplete: "email", placeholder: "you@example.com", maxLength: 254 },
+    { name: "subject", label: "Subject", type: "text", autocomplete: "off", placeholder: "What would you like to discuss?", maxLength: 150 },
   ];
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const sendEmail = async (event) => {
+    event.preventDefault();
+    if (isSubmitting || !form.current?.reportValidity()) return;
     setStatus(null);
 
-    // here emailjs library configration please use your owen keys or IDs wach a quick tutorial on youtube to understand emailjs library configration.....
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID, // EmailJS service ID
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID, // EmailJS template ID
-        form.current,
-        {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLICKEY, // EmailJS publicKey
-        }
-      )
-      .then(
-        () => {
-          setStatus("success");
-          setIsSubmitting(false);
-          form.current.reset(); // Reset the form after successful submission
-        },
-        (error) => {
-          setStatus("error");
-          setIsSubmitting(false);
-          console.log("FAILED...", error);
-        }
-      );
+    if (!configured) {
+      setStatus({ kind: "error", message: "The contact form is not configured right now. Please email me directly instead." });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await emailjs.sendForm(emailConfig.service, emailConfig.template, form.current, {
+        publicKey: emailConfig.publicKey,
+      });
+      form.current?.reset();
+      setStatus({ kind: "success", message: "Message sent successfully. Thank you for reaching out!" });
+    } catch {
+      setStatus({ kind: "error", message: "The message could not be sent. Please try again or email me directly." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  // Status message component
-  const StatusMessage = () => {
-    if (!status) return null;
-
-    const config = {
-      success: {
-        icon: "✓",
-        message: "Message sent successfully!",
-        bgColor: "bg-green-100",
-        textColor: "text-green-800",
-        borderColor: "border-green-300",
-      },
-      error: {
-        icon: "✕",
-        message: "Failed to send message. Please try again.",
-        bgColor: "bg-red-100",
-        textColor: "text-red-800",
-        borderColor: "border-red-300",
-      },
-    };
-
-    const { icon, message, bgColor, textColor, borderColor } = config[status];
-
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        role={status === "error" ? "alert" : "status"}
-        aria-live={status === "error" ? "assertive" : "polite"}
-        className={`p-4 mb-6 rounded-lg border ${bgColor} ${textColor} ${borderColor} flex items-center`}
-      >
-        <span className="text-xl mr-3 font-bold">{icon}</span>
-        <span>{message}</span>
-      </motion.div>
-    );
+  const inputStyle = {
+    borderColor: themeColors.border,
+    backgroundColor: themeColors.cardSecondary || themeColors.bg,
+    color: themeColors.text,
   };
+  const inputClassName = "w-full rounded-xl border px-4 py-3 text-sm outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-orange-500 disabled:opacity-60";
 
   return (
-    <motion.div
-      className="rounded-2xl p-8 shadow-xl transition-all duration-500 hover:shadow-2xl"
-      style={{
-        backgroundColor: themeColors.cardBg,
-        border: `1px solid ${themeColors.border}`,
-      }}
-      variants={itemVariants}
-      whileHover={{ scale: 1.01 }}
-    >
-      <h3
-        className="text-2xl font-semibold mb-6"
-        style={{ color: themeColors.primaryColor }}
-      >
-        Send a Message
+    <div className="min-w-0 rounded-3xl border p-5 sm:p-7 lg:p-8" style={{
+      backgroundColor: themeColors.cardBg,
+      borderColor: themeColors.border,
+      boxShadow: "0 14px 35px rgba(0,0,0,0.04)",
+    }}>
+      <h3 className="text-xl font-bold tracking-tight sm:text-2xl" style={{ color: themeColors.text }}>
+        Send a message
       </h3>
+      <p className="mb-6 mt-2 text-sm leading-6" style={{ color: themeColors.summeryText }}>
+        Tell me about your idea, a project or an opportunity.
+      </p>
 
-      <StatusMessage />
+      {status && (
+        <div
+          role={status.kind === "error" ? "alert" : "status"}
+          aria-live={status.kind === "error" ? "assertive" : "polite"}
+          className="mb-5 flex items-start gap-3 rounded-xl border p-3.5 text-sm leading-6"
+          style={status.kind === "error"
+            ? { backgroundColor: "#7F1D1D0D", color: themeColors.text, borderColor: "#EF444470" }
+            : { backgroundColor: "#16A34A10", color: themeColors.text, borderColor: "#16A34A60" }}
+        >
+          {status.kind === "error"
+            ? <FiAlertCircle size={19} className="mt-0.5 shrink-0" color="#DC2626" aria-hidden="true" />
+            : <FiCheckCircle size={19} className="mt-0.5 shrink-0" color="#16A34A" aria-hidden="true" />}
+          <span>{status.message} {status.kind === "error" && <a href={`mailto:${EMAIL}`} className="font-semibold underline" style={{ color: themeColors.primaryColor }}>Email directly</a>}</span>
+        </div>
+      )}
 
-      <form ref={form} className="space-y-6" onSubmit={sendEmail}>
-        {inputValue.map((elem, i) => (
-          <motion.div
-            key={i}
-            variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-          >
-            <label htmlFor={elem.name} className="block mb-2 text-sm font-medium" style={{ color: themeColors.text }}>
-              {elem.placeholder}
+      {!configured && !status && (
+        <p className="mb-5 rounded-lg border px-3.5 py-3 text-sm leading-6" style={{
+          color: themeColors.summeryText,
+          borderColor: themeColors.border,
+          backgroundColor: themeColors.cardSecondary || themeColors.bg,
+        }}>
+          Direct form sending is currently unavailable. <a href={`mailto:${EMAIL}`} className="font-semibold underline" style={{ color: themeColors.primaryColor }}>Send an email instead.</a>
+        </p>
+      )}
+
+      <form ref={form} className="space-y-4" onSubmit={sendEmail}>
+        {fields.map((field) => (
+          <div key={field.name}>
+            <label htmlFor={field.name} className="mb-1.5 block text-sm font-semibold" style={{ color: themeColors.text }}>
+              {field.label}
             </label>
             <input
-              id={elem.name}
-              autoComplete={elem.name === "your_name" ? "name" : elem.name === "your_email" ? "email" : "off"}
-              type={elem.placeholder === "Your Email" ? "email" : "text"}
-              name={elem.name}
-              placeholder={elem.placeholder}
+              id={field.name}
+              name={field.name}
+              type={field.type}
+              autoComplete={field.autocomplete}
+              placeholder={field.placeholder}
               required
+              maxLength={field.maxLength}
+              minLength={field.name === "your_name" ? 2 : undefined}
               disabled={isSubmitting}
-              className="w-full px-5 py-3 rounded-lg text-sm bg-transparent focus:outline-none focus:ring-2 transition-all duration-300 disabled:opacity-70"
-              style={{
-                border: `1px solid ${themeColors.border}`,
-                color: themeColors.text,
-                boxShadow: `0 2px 4px ${themeColors.border}20`,
-              }}
+              className={inputClassName}
+              style={inputStyle}
+              onChange={() => status && setStatus(null)}
             />
-          </motion.div>
+          </div>
         ))}
-        <motion.div
-          variants={itemVariants}
-          whileHover={{ scale: 1.02 }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
-        >
-          <label htmlFor="contact-message" className="block mb-2 text-sm font-medium" style={{ color: themeColors.text }}>
+        <div>
+          <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold" style={{ color: themeColors.text }}>
             Your Message
           </label>
           <textarea
             id="contact-message"
-            rows="5"
-            placeholder="Your Message"
             name="message"
+            rows={5}
+            placeholder="A few details about what you're working on..."
             required
+            minLength={10}
+            maxLength={3000}
             disabled={isSubmitting}
-            className="w-full px-5 py-3 rounded-lg text-sm bg-transparent focus:outline-none focus:ring-2 transition-all duration-300 disabled:opacity-70"
-            style={{
-              border: `1px solid ${themeColors.border}`,
-              color: themeColors.text,
-              boxShadow: `0 2px 4px ${themeColors.border}20`,
-              caretColor: themeColors.text,
-            }}
-          ></textarea>
-        </motion.div>
-
-        <motion.button
+            className={inputClassName + " resize-y"}
+            style={inputStyle}
+            onChange={() => status && setStatus(null)}
+          />
+        </div>
+        <button
           type="submit"
-          disabled={isSubmitting}
-          className="w-full py-3 rounded-lg font-medium transition-all duration-300 relative"
-          style={{
-            backgroundColor: isSubmitting
-              ? `${themeColors.primaryColor}80`
-              : themeColors.primaryColor,
-            color: "#fff",
-            boxShadow: `0 4px 6px ${themeColors.primaryColor}40`,
-          }}
-          variants={itemVariants}
-          whileHover={
-            !isSubmitting
-              ? {
-                  scale: 1.02,
-                  boxShadow: `0 6px 8px ${themeColors.primaryColor}60`,
-                }
-              : {}
-          }
-          whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+          disabled={isSubmitting || !configured}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          style={{ backgroundColor: themeColors.primaryColor, color: "#FFFFFF" }}
         >
-          {isSubmitting ? (
-            <div className="flex justify-center items-center">
-              <svg
-                className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
-              Sending...
-            </div>
-          ) : (
-            <>
-              Send Message
-              <span className="ml-2">→</span>
-            </>
-          )}
-        </motion.button>
+          <FiSend size={17} aria-hidden="true" />
+          {isSubmitting ? "Sending message..." : "Send Message"}
+        </button>
+        <p className="text-xs leading-5" style={{ color: themeColors.summeryText }}>
+          Your message will be submitted only when the email service accepts it.
+        </p>
       </form>
-    </motion.div>
+    </div>
   );
 }
 
