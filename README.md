@@ -28,6 +28,12 @@ An existing open-source music app that I **maintain and extend** using Kotlin an
 
 [Case study](https://portfolio.mixify.co.in/mixify.html) · [Website](https://mixify.co.in/) · [Source & original credits](https://github.com/scisims12/Mixify)
 
+### Mixify Web Player — Browser music experience
+
+A browser-based Mixify experience with music discovery, playlists, recently played tracks and a persistent mini-player. The portfolio shows a real screenshot of the interface.
+
+[Case study](https://portfolio.mixify.co.in/mixify-web.html) · [Live player](https://music.mixify.co.in/home)
+
 ### Watchify — Watch party platform
 
 A real-time web application I built with Node.js, Express and Socket.IO. Friends can join rooms, watch videos in sync, chat and manage a shared queue.
