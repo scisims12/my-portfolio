@@ -1,34 +1,34 @@
 [
   {
     "question": "What technologies do you specialize in?",
-    "answer": "I specialize in three areas: building websites (using tools like Softr along with HTML, CSS, and JavaScript), server & hosting administration (cPanel & WHM in a CloudLinux environment), and database management (MySQL, phpMyAdmin). I handle a project end-to-end, from the front-end pages down to the server it runs on."
+    "answer": "I work across websites (React, JavaScript, HTML, CSS and Softr), Android development with Kotlin and Jetpack Compose, real-time web development using Node.js and Socket.IO, and infrastructure including cPanel, WHM and MySQL."
   },
   {
-    "question": "What kind of projects have you built?",
-    "answer": "My main project is childrenchoicebooks.com, where I handle the website itself as well as the hosting and server side — cPanel/WHM configuration in a CloudLinux environment, and the MySQL database that powers the site."
+    "question": "Which projects best showcase your work?",
+    "answer": "Mixify is the open-source Android music app I maintain and extend. Watchify is a real-time watch-party web app I built. I also work on the Children Choice Books website, its hosting and database."
   },
   {
-    "question": "Do you have experience managing servers and hosting?",
-    "answer": "Yes. I use cPanel and WHM to manage hosting accounts, domains and server settings in a CloudLinux environment, and troubleshoot hosting-related issues."
+    "question": "What is Mixify and what have you contributed?",
+    "answer": "Mixify is an open-source Android music app. My work includes a custom lock-screen experience, Listen Together room invitations, playback improvements and ongoing maintenance. The original project and its contributors are credited in the repository."
   },
   {
-    "question": "How do you manage databases?",
-    "answer": "I manage MySQL databases both directly and through phpMyAdmin — creating and updating schemas, writing queries, taking backups, and troubleshooting issues so the data behind a website stays accurate and available."
+    "question": "How does Watchify work?",
+    "answer": "Watchify connects participants in rooms with Node.js, Express and Socket.IO. It coordinates playback actions across browsers and supports room controls, live chat, a shared video queue and supported video sources."
   },
   {
-    "question": "What tools do you use to build websites?",
-    "answer": "I build websites using Softr along with core HTML, CSS, and JavaScript, which lets me put together clean, functional pages quickly while still having full control over structure and styling when I need it."
+    "question": "Do you manage servers and hosting?",
+    "answer": "Yes. I use cPanel and WHM to manage hosting accounts, domains and server settings in a CloudLinux environment and to troubleshoot hosting-related issues."
   },
   {
-    "question": "Are you able to handle a project from front-end to server?",
-    "answer": "Yes — that's exactly my focus. I build the pages, manage the hosting environment through cPanel & WHM, and take care of the MySQL database, so I can own a website project from the front-end down to the infrastructure."
+    "question": "How do you work with databases?",
+    "answer": "I manage MySQL databases directly and with phpMyAdmin, including schema changes, SQL queries, backups and troubleshooting."
   },
   {
-    "question": "Can you maintain and troubleshoot an existing website?",
-    "answer": "Yes. Whether it's a page bug, a hosting/server issue in cPanel or WHM, or a database problem in MySQL, I can diagnose and fix issues across the full stack of a live site."
+    "question": "Can you maintain an existing website?",
+    "answer": "Yes. My work includes website content updates, front-end fixes, hosting administration and database troubleshooting so I can investigate issues across the stack."
   },
   {
-    "question": "What is your development background?",
-    "answer": "I hold a Bachelor of Computer Applications (BCA), and since December 2025 I've been working with Children Choice Publication as a Website Developer, managing childrenchoicebooks.com along with its hosting and database."
+    "question": "What is your educational and professional background?",
+    "answer": "I have a Bachelor of Computer Applications (BCA). My current work at Children Choice Publication includes website maintenance, hosting administration and MySQL database management."
   }
 ]
