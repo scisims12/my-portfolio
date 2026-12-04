@@ -23,7 +23,7 @@ const projects = [
     description:
       "A web music player I develop and maintain with a Spotify-inspired interface, music discovery, playlists, recently played tracks and a compact playback bar. It brings Mixify's listening experience to the browser, including a Listen Together entry point.",
     tags: ["Web App", "JavaScript", "Music Discovery", "Playlists", "Listen Together"],
-    image: "/mixify-web-player-preview.jpg",
+    image: "/mixify-web-player-preview.png",
     liveDemo: "/mixify-web.html",
     liveDemoLabel: "Explore Mixify Web Player",
     liveDemoDescription: "Real interface preview, features and live player",
