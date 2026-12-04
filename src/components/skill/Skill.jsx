@@ -18,6 +18,7 @@ const skillGroups = [
       "Building and maintaining real-world websites, from clean interfaces and responsive pages to everyday content updates.",
     icon: FiCode,
     accent: "#398DEE",
+    textAccent: "#1D4ED8",
     technologies: [
       { name: "Softr", mark: "So" },
       { name: "HTML5", mark: "H5" },
@@ -38,6 +39,7 @@ const skillGroups = [
       "Maintaining Mixify and adding playback refinements, lyrics, share cards, custom lock-screen experiences and room invitations.",
     icon: FiSmartphone,
     accent: "#8B5CF6",
+    textAccent: "#6D28D9",
     technologies: [
       { name: "Android", mark: "An" },
       { name: "Kotlin", mark: "Kt" },
@@ -58,6 +60,7 @@ const skillGroups = [
       "Building synchronized Watchify watch parties with live chat, room controls, shared queues and media integrations.",
     icon: FiRadio,
     accent: "#14A58B",
+    textAccent: "#047857",
     technologies: [
       { name: "Node.js", mark: "N" },
       { name: "Express.js", mark: "Ex" },
@@ -78,6 +81,7 @@ const skillGroups = [
       "Managing cPanel & WHM servers in CloudLinux, plus MySQL schemas, queries, backups and troubleshooting through phpMyAdmin.",
     icon: FiServer,
     accent: "#EA580C",
+    textAccent: "#C2410C",
     technologies: [
       { name: "cPanel", mark: "cP" },
       { name: "WHM", mark: "WH" },
@@ -92,7 +96,7 @@ const skillGroups = [
 ];
 
 function SkillsSection() {
-  const { themeColors } = useSelector((state) => state.themeReducer);
+  const { themeColors, theme } = useSelector((state) => state.themeReducer);
   const reducedMotion = useReducedMotion();
 
   return (
@@ -145,6 +149,7 @@ function SkillsSection() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
           {skillGroups.map((skill, index) => {
             const Icon = skill.icon;
+            const readableAccent = theme === "light" ? skill.textAccent : skill.accent;
 
             return (
               <motion.article
@@ -185,7 +190,7 @@ function SkillsSection() {
                     className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl"
                     style={{
                       backgroundColor: `${skill.accent}17`,
-                      color: skill.accent,
+                      color: readableAccent,
                       border: `1px solid ${skill.accent}30`,
                     }}
                   >
@@ -200,7 +205,7 @@ function SkillsSection() {
                     </span>
                     <span
                       className="mt-1 block font-mono text-xs"
-                      style={{ color: skill.accent }}
+                      style={{ color: readableAccent }}
                     >
                       {skill.number} / 04
                     </span>
@@ -241,7 +246,7 @@ function SkillsSection() {
                         <span
                           className="flex h-6 min-w-6 items-center justify-center rounded-md px-1 font-mono text-[10px] font-bold"
                           style={{
-                            color: skill.accent,
+                            color: readableAccent,
                             backgroundColor: `${skill.accent}17`,
                           }}
                           aria-hidden="true"
@@ -277,7 +282,7 @@ function SkillsSection() {
                     aria-label={`Explore ${skill.projectLabel} case study`}
                     className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     style={{
-                      color: skill.accent,
+                      color: readableAccent,
                       backgroundColor: `${skill.accent}12`,
                     }}
                   >
