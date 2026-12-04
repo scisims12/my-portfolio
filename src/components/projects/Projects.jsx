@@ -23,7 +23,7 @@ const projects = [
     description:
       "A responsive watch-party web app I built with Node.js, Express, and Socket.IO. Watchify lets friends watch videos in sync with live chat, private rooms, host controls, a shared queue, Google Drive streaming, automatic audio compatibility, and multi-language soundtrack selection.",
     tags: ["Node.js", "Express", "Socket.IO", "Google Drive", "FFmpeg", "Real-Time Sync"],
-    image: "/watchify-project.svg",
+    image: "/watchify-cover.jpg",
     liveDemo: "/watchify.html",
     liveDemoLabel: "Explore Watchify Project",
     liveDemoDescription: "Discover the features, technology and live website",
