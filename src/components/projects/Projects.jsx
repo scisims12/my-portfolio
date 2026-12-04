@@ -8,7 +8,7 @@ const projects = [
     title: "Mixify",
     subtitle: "Open-Source Android Music App",
     description:
-      "An Android music app I maintain and extend with Kotlin and Jetpack Compose. Mixify brings together synced lyrics, offline listening, playlist management and Listen Together rooms. My enhancements include a custom lock-screen player with lyrics, song and lyrics share cards, room-sharing links and UI refinements.",
+      "An Android music app I maintain and extend with Kotlin and Jetpack Compose. Mixify brings together synced lyrics, offline listening, playlist management and Listen Together rooms. My enhancements include a custom lock-screen player with lyrics, room-sharing links and UI refinements.",
     tags: ["Android", "Kotlin", "Jetpack Compose", "Synced Lyrics", "Listen Together"],
     image: "/mixify-cover.jpg",
     liveDemo: "/mixify.html",
@@ -16,6 +16,19 @@ const projects = [
     liveDemoDescription: "Read about the app, features and development",
     githubRepo: "https://github.com/scisims12/Mixify",
     projectColor: "#8B5CF6",
+  },
+  {
+    title: "Mixify Web Player",
+    subtitle: "Browser-Based Music Experience",
+    description:
+      "A web music player I develop and maintain with a Spotify-inspired interface, music discovery, playlists, recently played tracks and a compact playback bar. It brings Mixify's listening experience to the browser, including a Listen Together entry point.",
+    tags: ["Web App", "JavaScript", "Music Discovery", "Playlists", "Listen Together"],
+    image: "/mixify-web-player-preview.jpg",
+    liveDemo: "/mixify-web.html",
+    liveDemoLabel: "Explore Mixify Web Player",
+    liveDemoDescription: "Real interface preview, features and live player",
+    githubRepo: "",
+    projectColor: "#0BBF9A",
   },
   {
     title: "Watchify",
@@ -50,6 +63,7 @@ const ambientOrbs = [
   { left: "8%", top: "8%", size: 270, x: 45, y: -25, duration: 28 },
   { left: "75%", top: "38%", size: 220, x: -35, y: 45, duration: 34 },
   { left: "14%", top: "76%", size: 310, x: 25, y: -40, duration: 30 },
+  { left: "80%", top: "85%", size: 230, x: -25, y: 20, duration: 31 },
 ];
 
 function ProjectTimeline() {
@@ -90,7 +104,7 @@ function ProjectTimeline() {
       <div className="max-w-screen-xl mx-auto px-5 sm:px-8 relative z-10">
         <div className="max-w-3xl mx-auto mb-16 md:mb-20 text-center">
           <p className="text-xs uppercase tracking-[0.25em] font-semibold mb-5"
-            style={{ color: themeColors.primaryColor }}>Selected work / 01—03</p>
+            style={{ color: themeColors.primaryColor }}>Selected work / 01—04</p>
           <h2 id="projects-title" className="text-4xl md:text-5xl font-bold tracking-tight"
             style={{ color: themeColors.text }}>
             A look <span style={{ color: themeColors.primaryColor }}>under the hood.</span>
@@ -100,7 +114,7 @@ function ProjectTimeline() {
             Open a case study to see the project, technologies and links.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {["Android & music", "Real-time web", "Publishing infrastructure"].map((label) => (
+            {["Android & music", "Browser music", "Real-time web", "Publishing infrastructure"].map((label) => (
               <span key={label} className="px-3 py-1.5 rounded-full text-xs font-semibold"
                 style={{ color: themeColors.summeryText, backgroundColor: themeColors.cardBg, border: "1px solid " + themeColors.border }}>
                 {label}

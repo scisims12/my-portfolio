@@ -5,6 +5,7 @@ import SocialLinks from "../FooterSocials";
 const quickLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Mixify", href: "/mixify.html" },
+  { label: "Web Player", href: "/mixify-web.html" },
   { label: "Watchify", href: "/watchify.html" },
   { label: "Contact", href: "#contact" },
 ];

@@ -31,6 +31,15 @@ const projects = [
     textDark: "#C4B5FD",
   },
   {
+    name: "Mixify Web Player",
+    category: "Web / Music",
+    description: "Browser playback, playlists and music discovery",
+    href: "/mixify-web.html",
+    accent: "#0BAF91",
+    textLight: "#047F6A",
+    textDark: "#74F2D2",
+  },
+  {
     name: "Watchify",
     category: "Real-time / Web",
     description: "Synchronized playback, rooms and live chat",
