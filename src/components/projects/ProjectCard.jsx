@@ -111,7 +111,8 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
         tabIndex={0}
         aria-haspopup="dialog"
         aria-label={"Explore " + project.title + " case study"}
-        className="flex flex-col sm:flex-row gap-8 items-center relative cursor-pointer rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="flex flex-col lg:flex-row gap-7 lg:gap-12 items-center relative cursor-pointer rounded-3xl p-5 sm:p-8 lg:p-10 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        style={{ backgroundColor: themeColors.cardBg, borderColor: themeColors.border }}
         custom={index}
         initial="hidden"
         whileInView="visible"
@@ -127,51 +128,17 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
           }
         }}
       >
-        {/* Horizontal timeline connector */}
-        <div
-          className={`h-0.5 hidden sm:block absolute top-1/2 ${
-            isEven ? "left-1/2 right-1/4" : "left-1/4 right-1/2"
-          }`}
-          style={{ backgroundColor: themeColors.primaryColor }}
-        ></div>
-
-        {/* Timeline dot */}
-        <motion.div
-          className="w-4 h-4 rounded-full border-3 absolute left-1/2 -translate-x-1/2 z-10 hidden sm:flex items-center justify-center"
-          style={{
-            borderColor: project.projectColor,
-            backgroundColor: themeColors.bg,
-          }}
-          animate={{
-            scale: isHovered ? 1.3 : 1,
-            boxShadow: isHovered
-              ? `0 0 0 8px ${project.projectColor}30`
-              : "none",
-          }}
-          transition={{ type: "spring", stiffness: 500 }}
-        >
-          {isHovered && (
-            <motion.div
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: project.projectColor }}
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2 }}
-            />
-          )}
-        </motion.div>
-
         {/* Project image */}
         <motion.div
-          className={`flex w-full relative justify-center ${
-            !isEven ? "sm:order-2 sm:justify-end" : "sm:justify-start"
+          className={`flex w-full lg:w-1/2 lg:shrink-0 relative justify-center ${
+            !isEven ? "lg:order-2" : "lg:order-1"
           }`}
           whileHover={{ scale: 1.02 }}
           animate={controls}
         >
-          <div className="relative group max-w-[500px] w-full">
+          <div className="relative group w-full overflow-hidden rounded-2xl">
             <motion.img
-              className="w-full rounded-lg shadow-xl border border-opacity-10"
+              className="block w-full aspect-video object-cover rounded-2xl shadow-xl border border-opacity-10"
               src={project.image}
               alt={project.title + " — " + project.subtitle}
               loading="lazy"
@@ -216,10 +183,10 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
 
         {/* Project details */}
         <motion.div
-          className={`w-full ${!isEven ? "sm:order-1" : ""}`}
+          className={`w-full min-w-0 lg:flex-1 ${!isEven ? "lg:order-1" : "lg:order-2"}`}
           style={{ color: themeColors.text }}
           animate={{
-            x: isHovered ? (isEven ? 10 : -10) : 0,
+            x: 0,
           }}
           transition={{ type: "spring", stiffness: 300 }}
         >
@@ -244,7 +211,7 @@ function ProjectCard({ project, index, isHovered, setHoveredProject }) {
             {project.subtitle}
           </motion.span>
           <motion.p
-            className="mt-3 text-base md:text-lg leading-relaxed"
+            className="mt-4 text-base leading-relaxed max-w-2xl"
             style={{ color: themeColors.text }}
             animate={{
               opacity: isHovered ? 1 : 0.9,
