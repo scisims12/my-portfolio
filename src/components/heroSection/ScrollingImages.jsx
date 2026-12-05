@@ -17,13 +17,13 @@ function ScrollingImages() {
     if (windowSize.width >= 1024) return 450; // lg screens
     if (windowSize.width >= 768) return 400; // md screens
     if (windowSize.width >= 640) return 350; // sm screens
-    return Math.min(300, windowSize.width - 40); // xs screens
+    return Math.min(300, windowSize.width - 64); // xs screens
   };
 
   const containerSize = getContainerSize();
   const center = containerSize / 2;
   const smallRadius = containerSize * 0.33;
-  const largeRadius = containerSize * 0.5;
+  const largeRadius = containerSize * 0.44;
   const smallIconSize = containerSize * 0.08;
   const largeIconSize = containerSize * 0.14;
 
@@ -52,15 +52,7 @@ function ScrollingImages() {
             onMouseLeave={() => setHoveredIcon(null)}
           >
             <div style={{ width: `${iconSize}px`, position: "relative" }}>
-              <img
-                alt={icon.name}
-                src={icon.src}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  transition: "transform 0.3s ease",
-                }}
-              />
+              {icon.src ? <img alt={icon.name} src={icon.src} width={iconSize} height={iconSize} decoding="async" style={{width:"100%",height:"100%"}} /> : <span aria-label={icon.name} className="flex items-center justify-center rounded-lg font-bold" style={{width:iconSize,height:iconSize,backgroundColor:themeColors.cardBg,color:themeColors.text,fontSize:iconSize*0.32,border:"1px solid "+themeColors.border}}>{icon.mark}</span>}
               {isHovered && (
                 <div
                   className="tech-tooltip"
@@ -85,8 +77,8 @@ function ScrollingImages() {
         style={{
           width: `${containerSize}px`,
           height: `${containerSize}px`,
-          minWidth: "280px",
-          minHeight: "280px",
+          minWidth: "0",
+          minHeight: "0",
         }}
       >
         {/* Background circles */}
