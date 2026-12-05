@@ -12,6 +12,7 @@ const projects = [
     tags: ["Android", "Kotlin", "Jetpack Compose", "Synced Lyrics", "Listen Together"],
     image: "/mixify-cover.jpg",
     liveDemo: "/mixify.html",
+    website: "https://mixify.co.in/",
     liveDemoLabel: "Visit Mixify",
     liveDemoDescription: "Read about the app, features and development",
     githubRepo: "https://github.com/scisims12/Mixify",
@@ -23,8 +24,9 @@ const projects = [
     description:
       "A web music player I develop and maintain with a Spotify-inspired interface, music discovery, playlists, recently played tracks and a compact playback bar. It brings Mixify's listening experience to the browser, including a Listen Together entry point.",
     tags: ["Web App", "JavaScript", "Music Discovery", "Playlists", "Listen Together"],
-    image: "/mixify-web-player-preview.png",
+    image: "/mixify-web-player-preview.jpg",
     liveDemo: "/mixify-web.html",
+    website: "https://music.mixify.co.in/home",
     liveDemoLabel: "Explore Mixify Web Player",
     liveDemoDescription: "Real interface preview, features and live player",
     githubRepo: "",
@@ -38,6 +40,7 @@ const projects = [
     tags: ["Node.js", "Express", "Socket.IO", "Google Drive", "FFmpeg", "Real-Time Sync"],
     image: "/watchify-cover.jpg",
     liveDemo: "/watchify.html",
+    website: "https://watchify.mixify.co.in/",
     liveDemoLabel: "Explore Watchify Project",
     liveDemoDescription: "Discover the features, technology and live website",
     githubRepo: "https://github.com/scisims12/watchify",
@@ -51,6 +54,7 @@ const projects = [
     tags: ["Softr", "cPanel", "WHM", "CloudLinux", "MySQL", "phpMyAdmin"],
     image: "/children-choice-portfolio-banner.jpg",
     liveDemo: "/children-choice-books.html",
+    website: "https://www.childrenchoicebooks.com/",
     liveDemoLabel: "View Project",
     liveDemoDescription: "Explore the website and my work",
     githubRepo: "",
@@ -74,7 +78,7 @@ function ProjectTimeline() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative pt-10 pb-20 md:pt-12 md:pb-24 overflow-hidden"
       style={{ backgroundColor: themeColors.bg }}>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
         {projects.map((project, index) => {
           const orb = ambientOrbs[index];
           return (
