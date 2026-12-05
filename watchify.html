@@ -153,15 +153,16 @@
       .feature-card:hover,.btn:hover { transform:none; }
     }
   </style>
+<meta name="twitter:title" content="Watchify — Watch Party Platform | Priyanshu Sharma" />
+<meta name="twitter:description" content="Explore Watchify, the real-time watch-party platform by Priyanshu Sharma, with synchronized playback, host controls, group chat, video queues and Google Drive integration." />
+<meta name="twitter:image" content="https://portfolio.mixify.co.in/watchify-cover.jpg" />
+<link rel="stylesheet" href="/case-study.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <nav class="container topbar" aria-label="Project navigation">
-    <a class="brand" href="/">Priyanshu Sharma</a>
-    <a class="back" href="/#projects">← Back to projects</a>
-  </nav>
+  <a class="cs-skip" href="#cs-main">Skip to content</a><div class="cs-nav" role="navigation" aria-label="Case study navigation"><div class="cs-nav-inner"><a class="cs-brand" href="/#projects">← Portfolio</a><div class="cs-links"><a href="#overview-heading">Overview</a><a href="#features">Features</a><a href="#technology-heading">Technology</a><a href="#cs-architecture">Architecture</a><a href="#getting-started-heading">Get started</a></div><a class="cs-live" href="https://watchify.mixify.co.in/">Live project ↗</a></div><div class="cs-progress" aria-hidden="true"><span></span></div></div>
 
-  <main id="main-content" class="container">
+  <main class="container" id="cs-main">
     <header class="hero">
       <span class="eyebrow">Featured project / Real-time web application</span>
       <h1>Watchify<span>.</span></h1>
@@ -176,7 +177,7 @@
         <a class="btn" href="https://github.com/scisims12/watchify" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
         <a class="btn text" href="#features">Explore features ↓</a>
       </div>
-    </header>
+    <div class="cs-facts"><div><small>Role</small><strong>Developer</strong></div><div><small>Platform</small><strong>Real-time browser application</strong></div><div><small>Focus</small><strong>Shared playback & room controls</strong></div></div></header>
 
     <figure class="hero-visual">
       <img src="/watchify-cover.jpg" width="1600" height="840" fetchpriority="high" decoding="async" alt="Watchify promotional artwork reading Movie nights. Without distance. with a stylized player" />
@@ -296,7 +297,8 @@
       </div>
     </section>
 
-    <section class="closing" aria-labelledby="explore-heading">
+    <section class="section" id="cs-architecture"><span class="eyebrow">System design / conceptual architecture</span><h2>One room. Shared playback state.</h2><div class="cs-flow" aria-label="Host and guest browsers communicate with a Socket.IO server that coordinates room state"><div><strong>Host & guest browsers</strong><p>Playback events and chat</p></div><span aria-hidden="true">↔</span><div><strong>Node.js + Socket.IO</strong><p>Server-coordinated events</p></div><span aria-hidden="true">↔</span><div><strong>Shared room state</strong><p>Playback, queue and participants</p></div></div><p>Conceptual overview of the event-driven architecture described in this case study; it is not a deployment topology.</p><div class="cs-block"><h3>My development work</h3><p>Room coordination, synchronized playback, host controls, media-source integrations, shared queues and live chat.</p><a href="https://github.com/scisims12/watchify">Explore the implementation on GitHub ↗</a></div><p class="cs-gallery-note">The original promotional artwork is preserved; no unverified application screenshots are included.</p></section>
+<section class="closing" aria-labelledby="explore-heading">
       <span class="eyebrow">Ready for movie night?</span>
       <h2 id="explore-heading">Watch something together.</h2>
       <p>Create your room, invite your friends and enjoy the next scene in sync.</p>
@@ -307,10 +309,8 @@
       </div>
       <p class="link-url">Developed by Priyanshu Sharma · <a href="https://watchify.mixify.co.in/">watchify.mixify.co.in</a></p>
     </section>
-  </main>
-  <footer class="container">
-    <span>Watchify · Project by Priyanshu Sharma</span>
-    <a href="/#projects">← Back to portfolio</a>
-  </footer>
+  <div class="cs-next" aria-label="More projects"><a href="/mixify-web.html"><small>← Previous project</small><strong>Mixify Web Player</strong></a><a href="/children-choice-books.html"><small>Next project →</small><strong>Children Choice Books</strong></a></div></main>
+  <footer class="cs-footer"><span>Watchify · Case study by Priyanshu Sharma</span><div class="cs-footer-links"><a href="/#projects">All projects</a><a href="/#contact">Contact</a><a href="https://github.com/scisims12">GitHub</a></div></footer>
+<script src="/case-study.js" defer></script>
 </body>
 </html>
