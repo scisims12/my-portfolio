@@ -63,36 +63,36 @@
       "name": "cPanel",
       "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cpanel/cpanel-original.svg",
       "size": "large",
-      "angle": 0.0,
+      "angle": 0,
       "tooltipColor": "#FF6C2C"
     },
     {
       "name": "CloudLinux",
-      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
       "size": "large",
-      "angle": 72.0,
-      "tooltipColor": "#FCC624"
+      "angle": 72,
+      "tooltipColor": "#FCC624",
+      "mark": "CL"
     },
     {
       "name": "MySQL",
       "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
       "size": "large",
-      "angle": 144.0,
+      "angle": 144,
       "tooltipColor": "#4479A1"
     },
     {
       "name": "phpMyAdmin",
-      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/phpmyadmin/phpmyadmin-original.svg",
       "size": "large",
-      "angle": 216.0,
+      "angle": 216,
       "tooltipColor": "#6C78AF"
     },
     {
       "name": "WHM",
-      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cpanel/cpanel-original.svg",
       "size": "large",
-      "angle": 288.0,
-      "tooltipColor": "#FF6C2C"
+      "angle": 288,
+      "tooltipColor": "#FF6C2C",
+      "mark": "WH"
     },
     {
       "name": "HTML",
@@ -117,10 +117,10 @@
     },
     {
       "name": "Softr",
-      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg",
       "size": "small",
       "angle": 180,
-      "tooltipColor": "#000000"
+      "tooltipColor": "#000000",
+      "mark": "So"
     },
     {
       "name": "Bash",
@@ -131,10 +131,10 @@
     },
     {
       "name": "SSH",
-      "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
       "size": "small",
       "angle": 300,
-      "tooltipColor": "#000000"
+      "tooltipColor": "#000000",
+      "mark": "SSH"
     }
   ]
 }
