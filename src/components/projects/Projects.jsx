@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { motion, useReducedMotion } from "framer-motion";
 import ProjectCard from "./ProjectCard";
@@ -72,7 +71,6 @@ const ambientOrbs = [
 
 function ProjectTimeline() {
   const { themeColors } = useSelector((state) => state.themeReducer);
-  const [hoveredProject, setHoveredProject] = useState(null);
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -133,8 +131,6 @@ function ProjectTimeline() {
               key={project.title}
               project={project}
               index={index}
-              isHovered={hoveredProject === index}
-              setHoveredProject={setHoveredProject}
             />
           ))}
         </div>
