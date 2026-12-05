@@ -28,7 +28,7 @@ const projects = [
     website: "https://music.mixify.co.in/home",
     liveDemoLabel: "Explore Mixify Web Player",
     liveDemoDescription: "Real interface preview, features and live player",
-    githubRepo: "",
+    githubRepo: "https://github.com/scisims12/Mixify-Web",
     projectColor: "#0BBF9A",
   },
   {
