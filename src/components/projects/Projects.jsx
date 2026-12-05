@@ -15,7 +15,7 @@ const projects = [
     liveDemoLabel: "Visit Mixify",
     liveDemoDescription: "Read about the app, features and development",
     githubRepo: "https://github.com/scisims12/Mixify",
-    projectColor: "#8B5CF6",
+    projectColor: "#00836E",
   },
   {
     title: "Mixify Web Player",
