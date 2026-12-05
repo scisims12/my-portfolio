@@ -31,10 +31,10 @@ const Header = () => {
   
 
   const navLinks = [
+    { name: "Projects", href: "#projects" },
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "FAQs", href: "#faq" },
+    { name: "GitHub", href: "#opensource" },
     { name: "Contact", href: "#contact" },
   ];
 
