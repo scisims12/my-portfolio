@@ -217,3 +217,9 @@ body { -webkit-font-smoothing: antialiased; }
   .studio-faq-item { transition: none; }
   .studio-footer-social:hover .studio-footer-social-icon { transform: none; }
 }
+
+@media (max-width: 767px) {
+  .icon-wrapper { animation-play-state: paused !important; }
+  .hero-console { backdrop-filter: none; }
+  .portfolio-action { min-height: 44px; }
+}
