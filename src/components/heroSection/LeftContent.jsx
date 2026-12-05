@@ -11,14 +11,14 @@ function LeftContent() {
   const { themeColors } = useSelector((state) => state.themeReducer);
 
   return (
-    <div className="w-full lg:w-1/2 order-2 lg:order-1 py-8 lg:py-14 text-center lg:text-left relative z-10">
+    <div className="w-full lg:w-1/2 order-2 lg:order-1 py-5 lg:py-14 text-center lg:text-left relative z-10">
       <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase"
         style={{ color: themeColors.primaryColor, backgroundColor: themeColors.cardBg, border: "1px solid " + themeColors.border }}>
         <span className="hero-signal-dot" style={{ backgroundColor: themeColors.primaryColor }} aria-hidden="true" />
-        Priyanshu Sharma / Digital builder
+        Priyanshu Sharma / Developer
       </div>
 
-      <h1 className="mt-6 font-bold tracking-tight text-[2.6rem] leading-[1.08] sm:text-5xl xl:text-[3.6rem]"
+      <h1 className="mt-6 font-bold tracking-tight text-[2.2rem] leading-[1.08] sm:text-5xl xl:text-[3.6rem]"
         style={{ color: themeColors.text }}>
         I build what you see.
         <span className="block mt-2" style={{ color: themeColors.primaryColor }}>
@@ -26,7 +26,8 @@ function LeftContent() {
         </span>
       </h1>
 
-      <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed"
+      <p className="mt-5 font-semibold text-sm sm:text-base" style={{color:themeColors.text}}>SQL Database Administrator · Web &amp; Android Developer</p>
+      <p className="mt-3 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed"
         style={{ color: themeColors.summeryText }}>
         I’m a website developer and SQL database administrator who connects clean interfaces with the hosting, servers and data behind them. I also build for Android.
       </p>
@@ -42,7 +43,7 @@ function LeftContent() {
         </a>
       </div>
 
-      <div className="hero-console mt-10 max-w-xl mx-auto lg:mx-0 text-left overflow-hidden rounded-2xl"
+      <div className="hero-console mt-7 max-w-xl mx-auto lg:mx-0 text-left overflow-hidden rounded-2xl"
         style={{ backgroundColor: themeColors.cardBg, border: "1px solid " + themeColors.border, boxShadow: "0 16px 38px rgba(0,0,0,0.08)" }}>
         <div className="flex items-center justify-between gap-3 px-5 py-3 text-[10px] sm:text-xs uppercase tracking-[0.18em] font-semibold"
           style={{ borderBottom: "1px solid " + themeColors.border, color: themeColors.summeryText }}>
