@@ -26,8 +26,8 @@ function OpenSource() {
         <a href="https://github.com/scisims12#contribution-activity" target="_blank" rel="noreferrer" className="text-sm underline" style={{color:t.primaryColor}}>{graphFailed ? "Calendar unavailable — view activity on GitHub" : "View contribution details on GitHub"}</a>
         <p className="mt-2 text-xs" style={{color:t.summeryText}}>Calendar provided by an external public GitHub chart service; may be delayed.</p>
       </div>
-      <div className="grid sm:grid-cols-3 gap-3 mt-6">
-        {[["Mixify","Mixify","Android music app"],["Watchify","watchify","Real-time watch parties"],["Portfolio","my-portfolio","React developer website"]].map(([name,repo,description])=><a key={repo} href={"https://github.com/scisims12/"+repo} target="_blank" rel="noreferrer" className="rounded-xl border p-4 hover:opacity-80" style={{borderColor:t.border}}><strong>{name} ↗</strong><p className="mt-1 text-sm" style={{color:t.summeryText}}>{description}</p></a>)}
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+        {[["Mixify","https://github.com/MixifyTeam/Mixify","Android music app"],["Mixify Web","https://github.com/scisims12/Mixify-Web","Browser music player"],["Watchify","watchify","Real-time watch parties"],["Portfolio","my-portfolio","React developer website"]].map(([name,repo,description])=><a key={repo} href={repo.startsWith("https://") ? repo : "https://github.com/scisims12/"+repo} target="_blank" rel="noreferrer" className="rounded-xl border p-4 hover:opacity-80" style={{borderColor:t.border}}><strong>{name} ↗</strong><p className="mt-1 text-sm" style={{color:t.summeryText}}>{description}</p></a>)}
       </div>
       <a className="inline-flex mt-6 rounded-xl px-5 py-3 font-semibold border" style={{borderColor:t.primaryColor,color:t.primaryColor}} href="https://github.com/scisims12" target="_blank" rel="noreferrer">View GitHub profile & contributions ↗</a>
     </div>
