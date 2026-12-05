@@ -8,6 +8,7 @@ const EMAIL = "priyanshusharma3674@gmail.com";
 function Form() {
   const { themeColors } = useSelector((state) => state.themeReducer);
   const form = useRef(null);
+  const lastSent = useRef(0);
   const [status, setStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const emailConfig = {
@@ -26,6 +27,11 @@ function Form() {
     event.preventDefault();
     if (isSubmitting || !form.current?.reportValidity()) return;
     setStatus(null);
+    if (form.current.elements.website?.value) return;
+    if (Date.now() - lastSent.current < 60000) {
+      setStatus({kind:"error",message:"Please wait a minute before sending another message."});
+      return;
+    }
 
     if (!configured) {
       setStatus({ kind: "error", message: "The contact form is not configured right now. Please email me directly instead." });
@@ -37,6 +43,7 @@ function Form() {
       await emailjs.sendForm(emailConfig.service, emailConfig.template, form.current, {
         publicKey: emailConfig.publicKey,
       });
+      lastSent.current = Date.now();
       form.current?.reset();
       setStatus({ kind: "success", message: "Message sent successfully. Thank you for reaching out!" });
     } catch {
@@ -93,6 +100,7 @@ function Form() {
       )}
 
       <form ref={form} className="space-y-4" onSubmit={sendEmail}>
+        <div className="absolute -left-[9999px]" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {fields.map((field) => (
           <div key={field.name}>
             <label htmlFor={field.name} className="mb-1.5 block text-sm font-semibold" style={{ color: themeColors.text }}>
@@ -142,7 +150,7 @@ function Form() {
           {isSubmitting ? "Sending message..." : "Send Message"}
         </button>
         <p className="text-xs leading-5" style={{ color: themeColors.summeryText }}>
-          Your message will be submitted only when the email service accepts it.
+          Your name, email and message are processed by EmailJS to deliver your enquiry. Please do not include sensitive information.
         </p>
       </form>
     </div>
