@@ -89,6 +89,7 @@ function ContactSection() {
                   Open email app <FiExternalLink size={15} aria-hidden="true" />
                 </a>
               </div>
+              <a href="https://www.linkedin.com/in/priyanshu-sharma-a59293241/" target="_blank" rel="noreferrer" className="inline-flex mt-3 text-sm font-semibold underline" style={{color:themeColors.primaryColor}}>Connect on LinkedIn ↗</a>
               <p role="status" aria-live="polite" className="mb-0 mt-2 text-xs" style={{ color: themeColors.summeryText }}>
                 {copyState === "copied" ? "Email address copied to clipboard." : copyState === "error" ? "Copy isn't available here. You can select the email above." : ""}
               </p>
