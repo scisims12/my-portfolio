@@ -81,14 +81,15 @@
     @media(max-width:520px) { .container { width:calc(100% - 30px); }.topbar { padding:15px 0; } .btn:not(.text) { width:100%; }.feature { padding:19px; }.preview-toolbar { padding:10px 13px; }.preview-address { padding-right:0; }.bottom-cta { padding:25px;margin-top:42px; }.bottom-cta .btn { width:100%; }.preview { border-radius:14px; }.preview figcaption { font-size:10px; } footer { flex-direction:column;gap:4px; } }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.feature{transition:none}.btn:hover,.feature:hover{transform:none}}
   </style>
+<meta name="twitter:title" content="Mixify Web Player — Project Case Study | Priyanshu Sharma" />
+<meta name="twitter:description" content="Explore Mixify Web Player, a browser-based music experience with discovery, playlists, recently played tracks and an accessible player. See the real interface and visit the live app." />
+<meta name="twitter:image" content="https://portfolio.mixify.co.in/mixify-web-player-preview.png" />
+<link rel="stylesheet" href="/case-study.css" />
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <nav class="container topbar" aria-label="Project navigation">
-    <a class="brand" href="/">Priyanshu Sharma</a>
-    <a class="back" href="/#projects">← Back to projects</a>
-  </nav>
-  <main id="main" class="container">
+  <a class="cs-skip" href="#cs-main">Skip to content</a><div class="cs-nav" role="navigation" aria-label="Case study navigation"><div class="cs-nav-inner"><a class="cs-brand" href="/#projects">← Portfolio</a><div class="cs-links"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#behind">Design</a><a href="#cs-contributions">My work</a><a href="#related">Related work</a></div><a class="cs-live" href="https://music.mixify.co.in/home">Live project ↗</a></div><div class="cs-progress" aria-hidden="true"><span></span></div></div>
+  <main class="container" id="cs-main">
     <header class="hero">
       <span class="eyebrow">Featured Project / Browser Music Experience</span>
       <h1>Mixify <span>Web.</span></h1>
@@ -102,7 +103,7 @@
         <a class="btn" href="#features">Explore features ↓</a>
         <a class="btn text" href="/mixify.html">View Android app ↗</a>
       </div>
-    </header>
+    <div class="cs-facts"><div><small>Role</small><strong>Web player development & maintenance</strong></div><div><small>Platform</small><strong>Browser-based application</strong></div><div><small>Focus</small><strong>Discovery, library & playback</strong></div></div></header>
 
     <figure class="preview">
       <div class="preview-toolbar" aria-hidden="true">
@@ -170,7 +171,8 @@
       </div>
     </section>
 
-    <section class="bottom-cta" aria-labelledby="cta">
+    <section class="section" id="cs-contributions"><span class="eyebrow">Personal contributions</span><h2>Making playback feel effortless.</h2><div class="cs-block"><h3>Navigation and discovery</h3><p>Work on the search-focused header, library navigation and music discovery layout.</p><h3>Persistent player</h3><p>Interface refinements that keep playback controls accessible while browsing.</p><h3>Cross-screen experience</h3><p>Responsive layout and Listen Together entry point.</p></div><p class="cs-gallery-note">The original branded preview is preserved. Additional screenshots will be included only when actual captures are available.</p></section>
+<section class="bottom-cta" aria-labelledby="cta">
       <span class="eyebrow">Play something good</span>
       <h2 id="cta">Your next song is a click away.</h2>
       <p>Explore the live web player or return to the portfolio to see the other projects.</p>
@@ -180,7 +182,8 @@
       </div>
       <p style="font-size:12px;margin-top:18px;margin-bottom:0">Live: <a href="https://music.mixify.co.in/home">music.mixify.co.in</a></p>
     </section>
-  </main>
-  <footer class="container"><span>Mixify Web Player · Portfolio project</span><a href="/#projects">← Back to portfolio</a></footer>
+  <div class="cs-next" aria-label="More projects"><a href="/mixify.html"><small>← Previous project</small><strong>Mixify Android</strong></a><a href="/watchify.html"><small>Next project →</small><strong>Watchify</strong></a></div></main>
+  <footer class="cs-footer"><span>Mixify Web Player · Case study by Priyanshu Sharma</span><div class="cs-footer-links"><a href="/#projects">All projects</a><a href="/#contact">Contact</a><a href="https://github.com/scisims12">GitHub</a></div></footer>
+<script src="/case-study.js" defer></script>
 </body>
 </html>
